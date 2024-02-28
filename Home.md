@@ -1,16 +1,17 @@
 安装fuse
-sudo apt-get install fuse 
+
+> sudo apt-get install fuse 
 
 或者
 
-sudo yum install fuse
+> sudo yum install fuse
 
 安装alist
 这里使用默认5244端口
 
-mkdir -p /mnt/user/appdata
+> mkdir -p /mnt/user/appdata
 
-docker run -d --restart=always -v /mnt/user/appdata/alist:/opt/alist/data -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 --name="alist" xhofe/alist
+> docker run -d --restart=always -v /mnt/user/appdata/alist:/opt/alist/data -p 5244:5244 -e PUID=0 -e PGID=0 -e UMASK=022 --name="alist" xhofe/alist
 
 在alist完成115、阿里云盘的登录并记录管理员密码
 
@@ -20,9 +21,9 @@ docker run -d --restart=always -v /mnt/user/appdata/alist:/opt/alist/data -p 524
 
 这里需要在宿主机创建好conf文件复制过去 不然docker无法启动
 
-mkdir /mnt/user/appdata/rclone
+> mkdir /mnt/user/appdata/rclone
 
-cp  /root/.config/rclone/rclone.conf /mnt/user/appdata/rclone
+> cp  /root/.config/rclone/rclone.conf /mnt/user/appdata/rclone
 
 这里使用了只读挂载，网盘挂载路径是/mnt/alist
 
